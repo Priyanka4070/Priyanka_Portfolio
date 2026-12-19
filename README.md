@@ -16,7 +16,9 @@ Designed with a calm, editorial aesthetic using **deep navy (`#152238`)**, **war
   - **Python 101 for Data Science** (`PY0101EN`) — Cognitive Class · IBM *(August 12, 2025)*
   - **Introduction to Cybersecurity** — Cisco Networking Academy *(July 19, 2025)*
   - **Data Analysis with Python** (`DA0101EN`) — Cognitive Class · IBM *(August 14, 2025)*
-- **Projects Spotlight** — Featured case-study card for **KIITGO – Smart Bus Service Management System** (`KiitGo-Transport-System`) with the official logo pedestal and interactive system-architecture layer cards (**Frontend**, **Backend**, **Database**, **Security**).
+- **Projects Spotlight** — Featured alternating case-study cards with interactive system-architecture / ML pipeline layer cards:
+  - **KIITGO – Smart Bus Service Management System** (`KiitGo-Transport-System`) — Full Stack (`React 19`, `React Router 7`, `Node.js`, `Express.js 5`, `MongoDB Atlas`, `Mongoose`, `bcryptjs`, `Vercel`)
+  - **RetainX – Employee Retention Prediction System** *(March 2025)* — Machine Learning (`Python`, `Scikit-learn`, `Pandas`, `SMOTE`, `Matplotlib`, `Seaborn`)
 - **Contact & Footer** — Direct channels card (copyable email, Gmail compose link, LinkedIn, GitHub, location) paired with a validated contact form powered by **FormSubmit** (with anti-spam honeypot) and a one-click **`Compose in Gmail`** button that carries over the drafted message.
 
 ## Tech Stack

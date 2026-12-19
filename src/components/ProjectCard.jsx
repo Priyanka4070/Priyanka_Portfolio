@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Database, Layers, Server, Shield } from 'lucide-react'
+import {
+  ArrowUpRight,
+  BarChart3,
+  BrainCircuit,
+  Database,
+  Layers,
+  Server,
+  Shield,
+  SlidersHorizontal,
+  Target,
+} from 'lucide-react'
 import { GitHubIcon } from './SocialIcons'
 
 const HIGHLIGHT_META = {
@@ -8,6 +18,10 @@ const HIGHLIGHT_META = {
   Backend: { icon: Server, accent: '#3F6F3D', bg: '#EFF5EE', border: '#D1E2CE' },
   Database: { icon: Database, accent: '#2C6384', bg: '#EEF4F8', border: '#CFDDE7' },
   Security: { icon: Shield, accent: '#3A4E7A', bg: '#F0F3F8', border: '#D4DCEB' },
+  Models: { icon: BrainCircuit, accent: '#1F3A5F', bg: '#EEF2F7', border: '#CFD9E5' },
+  Preprocessing: { icon: SlidersHorizontal, accent: '#3F6F3D', bg: '#EFF5EE', border: '#D1E2CE' },
+  Visualization: { icon: BarChart3, accent: '#1F7A8C', bg: '#ECF6F8', border: '#CBE3E8' },
+  Impact: { icon: Target, accent: '#3A4E7A', bg: '#F0F3F8', border: '#D4DCEB' },
 }
 
 const DEFAULT_META = { icon: Layers, accent: '#355C8A', bg: '#F1F4F8', border: '#D6DFEA' }
@@ -87,33 +101,36 @@ export default function ProjectCard({ project, index }) {
                 </div>
               </div>
 
-              {/* Subtle transit-route architecture motif footer */}
+              {/* Subtle system / pipeline flow motif footer */}
               <div className="relative pt-5 border-t border-white/12">
-                <div
-                  className="flex items-center justify-between gap-2 font-mono text-[0.68rem] uppercase tracking-widest text-[#9EB9D8]"
-                  aria-label="System flow: React Client to Express API to MongoDB Atlas"
-                >
-                  <span className="inline-flex items-center gap-1.5 text-white/90">
-                    <span className="w-2 h-2 rounded-full bg-[#83A6CE]" aria-hidden="true" />
-                    React
-                  </span>
-                  <span
-                    className="flex-1 border-t border-dashed border-white/25"
-                    aria-hidden="true"
-                  />
-                  <span className="inline-flex items-center gap-1.5 text-white/90">
-                    <span className="w-2 h-2 rounded-full bg-[#77B28C]" aria-hidden="true" />
-                    Express
-                  </span>
-                  <span
-                    className="flex-1 border-t border-dashed border-white/25"
-                    aria-hidden="true"
-                  />
-                  <span className="inline-flex items-center gap-1.5 text-white/90">
-                    <span className="w-2 h-2 rounded-full bg-[#E6C567]" aria-hidden="true" />
-                    Atlas
-                  </span>
-                </div>
+                {project.flowNodes && project.flowNodes.length > 0 && (
+                  <div
+                    className="flex items-center justify-between gap-2 font-mono text-[0.68rem] uppercase tracking-widest text-[#9EB9D8]"
+                    aria-label={`Pipeline flow: ${project.flowNodes.map((n) => n.label).join(' to ')}`}
+                  >
+                    {project.flowNodes.map((node, nodeIdx) => (
+                      <div
+                        key={node.label}
+                        className={`flex items-center gap-2 ${nodeIdx < project.flowNodes.length - 1 ? 'flex-1' : ''}`}
+                      >
+                        <span className="inline-flex items-center gap-1.5 text-white/90 shrink-0">
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{ backgroundColor: node.color }}
+                            aria-hidden="true"
+                          />
+                          {node.label}
+                        </span>
+                        {nodeIdx < project.flowNodes.length - 1 && (
+                          <span
+                            className="flex-1 border-t border-dashed border-white/25"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {project.repoName && (
                   <p className="mt-3 text-center font-mono text-[0.72rem] text-paper/58">
                     {project.repoName}

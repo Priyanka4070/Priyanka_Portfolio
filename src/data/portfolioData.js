@@ -1,6 +1,7 @@
 import profileImage from '../assets/images/profile.jpg.jpeg'
 import kiitLogo from '../assets/images/KIIT-logo.png'
 import kiitgoLogo from '../assets/images/KIITGO_logo.png'
+import retainxLogo from '../assets/images/retainx-logo.svg'
 
 import pythonCertPreview from '../assets/certificates/python-preview.png'
 import cybersecurityCertPreview from '../assets/certificates/cybersecurity-preview.png'
@@ -275,6 +276,59 @@ export const PROJECTS_DATA = [
     image: kiitgoLogo,
     imageFit: 'contain',
     imageAlt: 'KIITGO – Smart Bus Service Management System logo',
+    flowNodes: [
+      { label: 'React', color: '#83A6CE' },
+      { label: 'Express', color: '#77B28C' },
+      { label: 'Atlas', color: '#E6C567' },
+    ],
+    githubUrl: '',
+    liveUrl: '',
+    isPlaceholder: false,
+  },
+  {
+    id: 'retainx-employee-retention',
+    index: '02',
+    repoName: 'RetainX',
+    title: 'RetainX – Employee Retention Prediction System',
+    category: 'Machine Learning',
+    subtitle: 'HR Analytics & Retention Prediction',
+    year: 'March 2025',
+    summary:
+      'A machine learning project built to predict employee retention for HR decision-making, combining imbalance-aware preprocessing with clear visual storytelling for stakeholders.',
+    highlights: [
+      {
+        label: 'Models',
+        value: 'Random Forest and Logistic Regression for employee retention prediction',
+      },
+      {
+        label: 'Preprocessing',
+        value: 'Feature engineering and SMOTE for class imbalance handling',
+      },
+      {
+        label: 'Visualization',
+        value: 'Matplotlib and Seaborn charts highlighting key retention factors',
+      },
+      {
+        label: 'Impact',
+        value: 'Actionable HR insights to support stakeholder decision-making',
+      },
+    ],
+    technologies: [
+      'Python',
+      'Scikit-learn',
+      'Pandas',
+      'SMOTE',
+      'Matplotlib',
+      'Seaborn',
+    ],
+    image: retainxLogo,
+    imageFit: 'contain',
+    imageAlt: 'RetainX – Employee Retention Prediction System emblem',
+    flowNodes: [
+      { label: 'Pandas', color: '#83A6CE' },
+      { label: 'SMOTE', color: '#77B28C' },
+      { label: 'Model', color: '#E6C567' },
+    ],
     githubUrl: '',
     liveUrl: '',
     isPlaceholder: false,
