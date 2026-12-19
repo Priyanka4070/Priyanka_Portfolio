@@ -1,33 +1,52 @@
-import { Award, Building2, Calendar, Clock, GraduationCap, MapPin } from 'lucide-react'
+import { Award, BookOpen, Building2, Calendar, Clock, GraduationCap, MapPin } from 'lucide-react'
 
 export default function EducationCard({ item }) {
+  const isUniversity = Boolean(item.logo || item.scoreScale)
+  const SecondaryIcon = isUniversity ? Clock : BookOpen
+
   return (
     <article className="relative pl-9 sm:pl-14">
       {/* Deep Navy timeline medallion */}
       <span
-        className="absolute left-0 top-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-navy text-paper ring-4 ring-paper-alt flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(21,34,56,0.5)]"
+        className={`absolute left-0 top-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-4 ring-paper-alt flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(21,34,56,0.5)] ${
+          isUniversity ? 'bg-navy text-paper' : 'bg-surface border border-accent/60 text-accent'
+        }`}
         aria-hidden="true"
       >
-        <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.75} />
+        {isUniversity ? (
+          <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.75} />
+        ) : (
+          <BookOpen className="w-3.5 h-3.5" strokeWidth={1.8} />
+        )}
       </span>
 
       <div className="group relative overflow-hidden bg-surface border border-line rounded-md shadow-[0_14px_34px_-22px_rgba(21,34,56,0.22)] transition-colors duration-200 hover:border-accent/45">
         {/* Top navy → muted blue → slate accent bar */}
         <div
-          className="h-1 w-full bg-linear-to-r from-navy via-accent to-[#83A6CE]"
+          className={`h-1 w-full ${
+            isUniversity
+              ? 'bg-linear-to-r from-navy via-accent to-[#83A6CE]'
+              : 'bg-linear-to-r from-accent via-[#6E93BD] to-line-strong'
+          }`}
           aria-hidden="true"
         />
 
-        <div className="p-5 sm:p-8">
-          <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-5">
+        <div className="p-5 sm:p-7">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="min-w-0">
-              <p className="label-mono mb-2">Undergraduate Degree</p>
-              <h3 className="text-[1.35rem] sm:text-[1.6rem] font-semibold text-navy leading-[1.22]">
+              {item.level && <p className="label-mono mb-2">{item.level}</p>}
+              <h3
+                className={`font-semibold text-navy leading-[1.22] ${
+                  isUniversity ? 'text-[1.35rem] sm:text-[1.6rem]' : 'text-[1.22rem] sm:text-[1.38rem]'
+                }`}
+              >
                 {item.degree}
               </h3>
-              <p className="mt-1.5 text-[1.02rem] font-medium text-accent">
-                {item.specialization}
-              </p>
+              {item.specialization && (
+                <p className="mt-1 text-[0.98rem] font-medium text-accent">
+                  {item.specialization}
+                </p>
+              )}
             </div>
 
             {item.logo && (
@@ -44,7 +63,7 @@ export default function EducationCard({ item }) {
           </div>
 
           {/* Highlighted academic metrics strip */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-paper border border-line rounded-sm px-4 py-3 flex items-center gap-3">
               <span
                 className="w-8 h-8 rounded-sm bg-surface border border-line-strong/80 inline-flex items-center justify-center text-accent shrink-0"
@@ -54,7 +73,7 @@ export default function EducationCard({ item }) {
               </span>
               <div className="min-w-0">
                 <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted">
-                  Duration
+                  {item.durationLabel || 'Duration'}
                 </p>
                 <p className="text-[0.94rem] font-semibold text-navy leading-tight mt-0.5">
                   {item.duration}
@@ -67,14 +86,14 @@ export default function EducationCard({ item }) {
                 className="w-8 h-8 rounded-sm bg-surface border border-line-strong/80 inline-flex items-center justify-center text-accent shrink-0"
                 aria-hidden="true"
               >
-                <Clock className="w-4 h-4" strokeWidth={1.75} />
+                <SecondaryIcon className="w-4 h-4" strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
                 <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted">
-                  Program
+                  {item.secondaryLabel || 'Program'}
                 </p>
                 <p className="text-[0.94rem] font-semibold text-navy leading-tight mt-0.5">
-                  {item.programLength || item.graduationYear}
+                  {item.secondaryValue || item.programLength || item.graduationYear}
                 </p>
               </div>
             </div>
@@ -89,7 +108,7 @@ export default function EducationCard({ item }) {
                 </span>
                 <div className="min-w-0">
                   <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[#9EB9D8]">
-                    CGPA
+                    {item.scoreLabel || 'CGPA'}
                   </p>
                   <p className="text-[0.98rem] font-semibold text-white leading-tight mt-0.5">
                     {item.score}
@@ -106,7 +125,7 @@ export default function EducationCard({ item }) {
           </div>
 
           {/* Institution details */}
-          <div className="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[0.9375rem]">
+          <div className="mt-5 pt-4 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[0.9375rem]">
             <p className="inline-flex items-center gap-2 font-medium text-navy">
               <Building2 className="w-4 h-4 text-accent shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>{item.institution}</span>
@@ -117,9 +136,11 @@ export default function EducationCard({ item }) {
             </p>
           </div>
 
-          <p className="mt-4 text-[0.94rem] leading-[1.78] text-ink-muted max-w-[65ch]">
-            {item.description}
-          </p>
+          {item.description && (
+            <p className="mt-4 text-[0.94rem] leading-[1.78] text-ink-muted max-w-[65ch]">
+              {item.description}
+            </p>
+          )}
 
           {item.coursework && item.coursework.length > 0 && (
             <div className="mt-5 pt-4 border-t border-line/80 flex flex-wrap items-center gap-2">

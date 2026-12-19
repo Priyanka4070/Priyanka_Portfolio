@@ -23,11 +23,11 @@ export default function Education() {
               <SectionHeading
                 eyebrow="Education"
                 heading="Academic background."
-                description="My formal undergraduate training in computer science and engineering, building the technical foundations behind my work."
+                description="My academic journey from secondary schooling in Bangladesh through undergraduate engineering studies in India."
               />
             </div>
 
-            {EDUCATION_DATA[0] && (
+            {EDUCATION_DATA.length > 0 && (
               <div className="mt-8 pt-6 border-t border-line-strong/80 flex items-center gap-4">
                 <div
                   className="w-1 h-11 rounded-full bg-linear-to-b from-navy via-accent to-[#83A6CE]"
@@ -38,8 +38,7 @@ export default function Education() {
                     Timeline
                   </p>
                   <p className="mt-0.5 text-[0.95rem] font-semibold text-navy">
-                    {EDUCATION_DATA[0].duration} ·{" "}
-                    {EDUCATION_DATA[0].programLength}
+                    2018–2026 · {EDUCATION_DATA.length} Qualifications
                   </p>
                 </div>
               </div>

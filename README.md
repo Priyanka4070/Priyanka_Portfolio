@@ -10,7 +10,7 @@ Designed with a calm, editorial aesthetic using **deep navy (`#152238`)**, **war
 - **Sticky Navigation** — Active-section scroll tracking via `IntersectionObserver`, smooth scrolling, and an accessible auto-closing mobile drawer.
 - **Hero Section** — Letter-by-letter animated `Priyanka Mondal` heading (respects `prefers-reduced-motion` with zero layout shift), circular gradient-framed portrait, resume download button, and brand-tinted **LinkedIn**, **GitHub**, and **Gmail** pill links.
 - **About Me** — Sticky deep-navy profile snapshot card alongside a pull-lead story and three engineering approach pillars.
-- **Education** — Timeline showcase highlighting **B.Tech in Computer Science and Engineering** at **KIIT University** (`2022–2026`, `4 years`, `CGPA: 7.4 / 10`) with the official KIIT logo.
+- **Education** — Timeline showcase covering **B.Tech in Computer Science and Engineering** at **KIIT University** (`2022–2026`, `4 years`, `CGPA: 7.4 / 10` with the official KIIT logo), **Intermediate – Class 12th (Science)** at **Pioneer Girls College** (`2020`, `JESSORE`, `96%`), and **Matriculation – Class 10th** at **KAZDIA Government School** (`2018`, `JESSORE`, `95%`).
 - **Technical Skills** — Unified 5-row specification table featuring authentic muted brand icons across **Programming Languages**, **Frontend**, **Backend**, **Database Management**, and **Other Technical Skills** (`16 skills`, zero fake percentage bars).
 - **Certifications** — Three verified credentials with crisp page-1 previews, an accessible lightbox modal, direct **Open PDF** links, and official **Verify** URLs:
   - **Python 101 for Data Science** (`PY0101EN`) — Cognitive Class · IBM *(August 12, 2025)*
