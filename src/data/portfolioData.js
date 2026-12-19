@@ -50,7 +50,7 @@ export const PERSONAL_INFO = {
   profileImageAlt: 'Portrait of Priyanka Mondal',
 
   // Place your PDF inside `public/resume/` and update the filename below.
-  resumePath: '/resume/Priyanka_Mondal_Resume.pdf',
+  resumePath: `${import.meta.env.BASE_URL}resume/Priyanka_Mondal_Resume.pdf`,
   resumeFilename: 'Priyanka_Mondal_Resume.pdf',
 
   heroIntro:
